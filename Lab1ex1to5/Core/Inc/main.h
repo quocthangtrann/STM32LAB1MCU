@@ -70,6 +70,20 @@ void Error_Handler(void);
 #define LED_YELLOW1_GPIO_Port GPIOA
 #define LED_GREEN1_Pin GPIO_PIN_7
 #define LED_GREEN1_GPIO_Port GPIOA
+#define a_7seg_Pin GPIO_PIN_0
+#define a_7seg_GPIO_Port GPIOB
+#define b_7seg_Pin GPIO_PIN_1
+#define b_7seg_GPIO_Port GPIOB
+#define c_7seg_Pin GPIO_PIN_2
+#define c_7seg_GPIO_Port GPIOB
+#define d_7seg_Pin GPIO_PIN_3
+#define d_7seg_GPIO_Port GPIOB
+#define e_7seg_Pin GPIO_PIN_4
+#define e_7seg_GPIO_Port GPIOB
+#define f_7seg_Pin GPIO_PIN_5
+#define f_7seg_GPIO_Port GPIOB
+#define g_7seg_Pin GPIO_PIN_6
+#define g_7seg_GPIO_Port GPIOB
 /* USER CODE BEGIN Private defines */
 
 /* USER CODE END Private defines */
