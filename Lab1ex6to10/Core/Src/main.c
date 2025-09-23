@@ -94,18 +94,19 @@ int main(void)
   while (1)
   {
     /* USER CODE END WHILE */
-	    // LED_1 -> LED_12
-	    for (int i = 0; i < 12; i++) {
-	      HAL_GPIO_WritePin(GPIOA, GPIO_PIN_0 << i, GPIO_PIN_SET); /
-	      HAL_Delay(500);
-	      HAL_GPIO_WritePin(GPIOA, GPIO_PIN_0 << i, GPIO_PIN_RESET); 	    }
+      // LED_12 -> LED_1
+	  for (int i = 0; i < 12; i++) {
+	        HAL_GPIO_WritePin(GPIOA, GPIO_PIN_0 << i, GPIO_PIN_SET);
+	        HAL_Delay(1000);
+	        HAL_GPIO_WritePin(GPIOA, GPIO_PIN_0 << i, GPIO_PIN_RESET);
+	      }
 
-	    // LED_12 -> LED_1
-	    for (int i = 11; i >= 0; i--) {
-	      HAL_GPIO_WritePin(GPIOA, GPIO_PIN_0 << i, GPIO_PIN_SET);
-	      HAL_Delay(500); // Đợi 500ms
-	      HAL_GPIO_WritePin(GPIOA, GPIO_PIN_0 << i, GPIO_PIN_RESET);
-	    }
+//	      // LED_12 -> LED_1
+//	      for (int i = 11; i >= 0; i--) {
+//	        HAL_GPIO_WritePin(GPIOA, GPIO_PIN_0 << i, GPIO_PIN_SET);
+//	        HAL_Delay(500); // Đợi 500ms
+//	        HAL_GPIO_WritePin(GPIOA, GPIO_PIN_0 << i, GPIO_PIN_RESET);
+//  }
 
     /* USER CODE BEGIN 3 */
   }
