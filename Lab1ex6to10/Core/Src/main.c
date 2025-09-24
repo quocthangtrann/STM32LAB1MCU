@@ -49,6 +49,7 @@ void SystemClock_Config(void);
 static void MX_GPIO_Init(void);
 void clearAllClock(void);
 void setNumberOnClock(int num);
+void clearNumberOnClock(int num);
 /* USER CODE BEGIN PFP */
 
 /* USER CODE END PFP */
@@ -103,12 +104,12 @@ int main(void)
 	  for (i = 0; i < 12; i++)
 	      {
 	        // Turn on the current LED
-	        setNumberOnClock(5);  // Turn on LED corresponding to the index
-	        HAL_Delay(500);  // Wait for 500ms
+	        setNumberOnClock(5);
+	        HAL_Delay(500);
 
 	        // Turn off all LEDs after delay
-	        clearAllClock();
-	        HAL_Delay(500);  // Wait for 500ms
+	        clearNumberOnClock(5);
+	        HAL_Delay(500);
 	      }
 
 	    clearAllClock();  // Turn off all LEDs
@@ -223,6 +224,20 @@ void setNumberOnClock(int num)
   {
     // Turn on the LED corresponding to the number
     HAL_GPIO_WritePin(GPIOA, leds[num], GPIO_PIN_SET);
+  }
+}
+
+void clearNumberOnClock(int num)
+{
+  uint16_t leds[] = {LED_1_Pin, LED_2_Pin, LED_3_Pin, LED_4_Pin,
+                     LED_5_Pin, LED_6_Pin, LED_7_Pin, LED_8_Pin,
+                     LED_9_Pin, LED_10_Pin, LED_11_Pin, LED_12_Pin};
+
+  // Ensure num is between 0 and 11
+  if (num >= 0 && num < 12)
+  {
+    // Turn off the LED corresponding to the number
+    HAL_GPIO_WritePin(GPIOA, leds[num], GPIO_PIN_RESET);
   }
 }
 
