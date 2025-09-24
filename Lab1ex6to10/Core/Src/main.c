@@ -47,6 +47,7 @@
 /* Private function prototypes -----------------------------------------------*/
 void SystemClock_Config(void);
 static void MX_GPIO_Init(void);
+void clearAllClock(void);
 /* USER CODE BEGIN PFP */
 
 /* USER CODE END PFP */
@@ -108,6 +109,9 @@ int main(void)
 	        HAL_GPIO_WritePin(GPIOA, leds[i], GPIO_PIN_RESET);
 	        HAL_Delay(500);  // Wait for 500ms
 	      }
+
+	    clearAllClock();  // Turn off all LEDs
+	    HAL_Delay(1000);
 
     /* USER CODE BEGIN 3 */
   }
@@ -196,6 +200,15 @@ void Error_Handler(void)
   {
   }
   /* USER CODE END Error_Handler_Debug */
+}
+
+void clearAllClock(void)
+{
+  // Turn off all LEDs by setting their GPIO pins to low (off state)
+  HAL_GPIO_WritePin(GPIOA, LED_1_Pin | LED_2_Pin | LED_3_Pin | LED_4_Pin |
+                           LED_5_Pin | LED_6_Pin | LED_7_Pin | LED_8_Pin |
+                           LED_9_Pin | LED_10_Pin | LED_11_Pin | LED_12_Pin,
+                           GPIO_PIN_RESET);
 }
 
 #ifdef  USE_FULL_ASSERT
