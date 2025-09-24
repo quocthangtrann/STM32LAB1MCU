@@ -19,7 +19,7 @@
 /* USER CODE END Header */
 /* Includes ------------------------------------------------------------------*/
 #include "main.h"
-
+uint8_t hour = 0, minute = 0, second = 0;
 /* Private includes ----------------------------------------------------------*/
 /* USER CODE BEGIN Includes */
 
@@ -50,6 +50,7 @@ static void MX_GPIO_Init(void);
 void clearAllClock(void);
 void setNumberOnClock(int num);
 void clearNumberOnClock(int num);
+void updateClock(void);
 /* USER CODE BEGIN PFP */
 
 /* USER CODE END PFP */
@@ -89,10 +90,10 @@ int main(void)
   MX_GPIO_Init();
   /* USER CODE BEGIN 2 */
 
-  uint16_t leds[] = {LED_1_Pin, LED_2_Pin, LED_3_Pin, LED_4_Pin,
-                     LED_5_Pin, LED_6_Pin, LED_7_Pin, LED_8_Pin,
-                     LED_9_Pin, LED_10_Pin, LED_11_Pin, LED_12_Pin};
-  uint8_t i;
+//  uint16_t leds[] = {LED_1_Pin, LED_2_Pin, LED_3_Pin, LED_4_Pin,
+//                     LED_5_Pin, LED_6_Pin, LED_7_Pin, LED_8_Pin,
+//                     LED_9_Pin, LED_10_Pin, LED_11_Pin, LED_12_Pin};
+//  uint8_t i;
 
   /* USER CODE END 2 */
 
@@ -101,18 +102,7 @@ int main(void)
   while (1)
   {
     /* USER CODE END WHILE */
-	  for (i = 0; i < 12; i++)
-	      {
-	        // Turn on the current LED
-	        setNumberOnClock(5);
-	        HAL_Delay(500);
-
-	        // Turn off all LEDs after delay
-	        clearNumberOnClock(5);
-	        HAL_Delay(500);
-	      }
-
-	    clearAllClock();  // Turn off all LEDs
+	    updateClock();
 	    HAL_Delay(1000);
 
     /* USER CODE BEGIN 3 */
@@ -219,10 +209,8 @@ void setNumberOnClock(int num)
                      LED_5_Pin, LED_6_Pin, LED_7_Pin, LED_8_Pin,
                      LED_9_Pin, LED_10_Pin, LED_11_Pin, LED_12_Pin};
 
-  // Ensure num is between 0 and 11
   if (num >= 0 && num < 12)
   {
-    // Turn on the LED corresponding to the number
     HAL_GPIO_WritePin(GPIOA, leds[num], GPIO_PIN_SET);
   }
 }
@@ -233,14 +221,37 @@ void clearNumberOnClock(int num)
                      LED_5_Pin, LED_6_Pin, LED_7_Pin, LED_8_Pin,
                      LED_9_Pin, LED_10_Pin, LED_11_Pin, LED_12_Pin};
 
-  // Ensure num is between 0 and 11
   if (num >= 0 && num < 12)
   {
-    // Turn off the LED corresponding to the number
     HAL_GPIO_WritePin(GPIOA, leds[num], GPIO_PIN_RESET);
   }
 }
 
+void updateClock(void)
+{
+  clearAllClock();
+
+  // Turn on the LED
+  setNumberOnClock(hour);     // Hour LED
+  setNumberOnClock(minute);   // Minute LED
+  setNumberOnClock(second);   // Second LED
+
+  second++;
+  if (second >= 12)
+  {
+    second = 0;
+    minute++;
+    if (minute >= 12)
+    {
+      minute = 0;
+      hour++;
+      if (hour >= 12)
+      {
+        hour = 0;
+      }
+    }
+  }
+}
 #ifdef  USE_FULL_ASSERT
 /**
   * @brief  Reports the name of the source file and the source line number
