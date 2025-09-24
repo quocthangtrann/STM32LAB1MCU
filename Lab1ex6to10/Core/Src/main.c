@@ -27,7 +27,6 @@
 
 /* Private typedef -----------------------------------------------------------*/
 /* USER CODE BEGIN PTD */
-
 /* USER CODE END PTD */
 
 /* Private define ------------------------------------------------------------*/
@@ -87,6 +86,11 @@ int main(void)
   MX_GPIO_Init();
   /* USER CODE BEGIN 2 */
 
+  uint16_t leds[] = {LED_1_Pin, LED_2_Pin, LED_3_Pin, LED_4_Pin,
+                     LED_5_Pin, LED_6_Pin, LED_7_Pin, LED_8_Pin,
+                     LED_9_Pin, LED_10_Pin, LED_11_Pin, LED_12_Pin};
+  uint8_t i;
+
   /* USER CODE END 2 */
 
   /* Infinite loop */
@@ -94,19 +98,16 @@ int main(void)
   while (1)
   {
     /* USER CODE END WHILE */
-      // LED_12 -> LED_1
-	  for (int i = 0; i < 12; i++) {
-	        HAL_GPIO_WritePin(GPIOA, GPIO_PIN_0 << i, GPIO_PIN_SET);
-	        HAL_Delay(1000);
-	        HAL_GPIO_WritePin(GPIOA, GPIO_PIN_0 << i, GPIO_PIN_RESET);
-	      }
+	  for (i = 0; i < 12; i++)
+	      {
+	        // Turn on the current LED
+	        HAL_GPIO_WritePin(GPIOA, leds[i], GPIO_PIN_SET);
+	        HAL_Delay(500);  // Wait for 500ms
 
-//	      // LED_12 -> LED_1
-//	      for (int i = 11; i >= 0; i--) {
-//	        HAL_GPIO_WritePin(GPIOA, GPIO_PIN_0 << i, GPIO_PIN_SET);
-//	        HAL_Delay(500); // Đợi 500ms
-//	        HAL_GPIO_WritePin(GPIOA, GPIO_PIN_0 << i, GPIO_PIN_RESET);
-//  }
+	        // Turn off the current LED
+	        HAL_GPIO_WritePin(GPIOA, leds[i], GPIO_PIN_RESET);
+	        HAL_Delay(500);  // Wait for 500ms
+	      }
 
     /* USER CODE BEGIN 3 */
   }
